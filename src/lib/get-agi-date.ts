@@ -28,6 +28,7 @@ export async function getAgiDate(): Promise<Date> {
     headers: {
       Authorization: `Token ${token}`,
     },
+    next: { revalidate: 3600 }, // Revalidate every hour to keep prediction current
   });
 
   console.log(response);
